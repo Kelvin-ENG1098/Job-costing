@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+    <div>
+        <h2 class="text-2xl font-semibold">All Jobs</h2>
+        {% if stats %}
+            <p class="text-sm text-gray-500">{{ stats.count }} total • {{ stats.sum | currency }}</p>
+        {% endif %}
+    </div>
+    <form method="get" class="flex items-center gap-2">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search jobs or clients" class="w-64 max-w-full border border-gray-300 rounded-md px-3 py-2 text-sm" />
+        <button class="px-3 py-2 text-sm rounded-md bg-gray-800 text-white hover:bg-black">Search</button>
+        <a href="/jobs" class="px-3 py-2 text-sm rounded-md border border-gray-300 text-gray-800 hover:bg-gray-50">Reset</a>
+        <a href="/export{% if q %}?q={{ q }}{% endif %}" class="px-3 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700">Export CSV</a>
+        <a href="/add" class="px-3 py-2 text-sm rounded-md bg-green-600 text-white hover:bg-green-700">Add Job</a>
+    </form>
+</div>
+
+{% if jobs %}
+<div class="overflow-auto rounded-lg border border-gray-200 bg-white">
+    <table class="min-w-full text-sm">
+        <thead class="bg-gray-50 text-gray-600">
+            <tr>
+                <th class="py-2.5 px-3 text-left">ID</th>
+                <th class="py-2.5 px-3 text-left">Job Name</th>
+                <th class="py-2.5 px-3 text-left">Client</th>
+                <th class="py-2.5 px-3 text-right">Labor Hours</th>
+                <th class="py-2.5 px-3 text-right">Hourly Rate</th>
+                <th class="py-2.5 px-3 text-right">Materials</th>
+                <th class="py-2.5 px-3 text-right">Other</th>
+                <th class="py-2.5 px-3 text-right">Total</th>
+                <th class="py-2.5 px-3 text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr class="border-t hover:bg-gray-50">
+                <td class="py-2.5 px-3">{{ job[0] }}</td>
+                <td class="py-2.5 px-3 font-medium">{{ job[1] }}</td>
+                <td class="py-2.5 px-3 text-gray-700">{{ job[2] }}</td>
+                <td class="py-2.5 px-3 text-right">{{ job[3] }}</td>
+                <td class="py-2.5 px-3 text-right">{{ job[4] | currency }}</td>
+                <td class="py-2.5 px-3 text-right">{{ job[5] | currency }}</td>
+                <td class="py-2.5 px-3 text-right">{{ job[6] | currency }}</td>
+                <td class="py-2.5 px-3 text-right font-semibold">{{ job[7] | currency }}</td>
+                <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                    <a href="/edit/{{ job[0] }}" class="text-blue-700 hover:underline mr-3">Edit</a>
+                    <a href="/delete/{{ job[0] }}" class="text-red-700 hover:underline" onclick="return confirm('Delete this job?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% else %}
+    <div class="border border-dashed rounded-md p-6 text-center text-gray-600">
+        <p>No jobs found.</p>
+        <p class="mt-2"><a href="/add" class="text-blue-700 hover:underline">Add a job</a> to get started.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

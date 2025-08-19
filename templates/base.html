@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title or "Job Costing App" }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur border-b border-gray-200 sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="h-14 flex items-center justify-between">
+                <a href="/" class="font-semibold text-lg tracking-tight">Job Costing</a>
+                <div class="hidden sm:flex items-center gap-6 text-sm">
+                    <a href="/" class="hover:text-blue-700">Home</a>
+                    <a href="/add" class="hover:text-blue-700">Add Job</a>
+                    <a href="/jobs" class="hover:text-blue-700">View Jobs</a>
+                </div>
+                <div class="sm:hidden">
+                    <a href="/jobs" class="text-sm px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700">Jobs</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="max-w-6xl mx-auto py-8 px-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="space-y-2 mb-6">
+              {% for category, message in messages %}
+                <div class="px-4 py-3 rounded border text-sm
+                            {% if category == 'success' %}bg-green-50 border-green-200 text-green-800{% elif category == 'error' %}bg-red-50 border-red-200 text-red-800{% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>© {{ 2025 }} Job Costing. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

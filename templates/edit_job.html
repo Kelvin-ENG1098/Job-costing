@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+    <h2 class="text-2xl font-semibold">Edit Job #{{ job[0] }}</h2>
+    <a href="/jobs" class="text-sm text-gray-700 hover:underline">Back to Jobs</a>
+    </div>
+<form method="post" class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm max-w-2xl" oninput="updateTotal()">
+    <div class="grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+            <label class="block text-sm mb-1">Job Name</label>
+            <input type="text" name="job_name" value="{{ job[1] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div class="sm:col-span-2">
+            <label class="block text-sm mb-1">Client Name</label>
+            <input type="text" name="client_name" value="{{ job[2] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div>
+            <label class="block text-sm mb-1">Labor Hours</label>
+            <input type="number" step="0.01" name="labor_hours" value="{{ job[3] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div>
+            <label class="block text-sm mb-1">Hourly Rate</label>
+            <input type="number" step="0.01" name="hourly_rate" value="{{ job[4] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div>
+            <label class="block text-sm mb-1">Materials Cost</label>
+            <input type="number" step="0.01" name="materials_cost" value="{{ job[5] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div>
+            <label class="block text-sm mb-1">Other Expenses</label>
+            <input type="number" step="0.01" name="other_expenses" value="{{ job[6] }}" required class="w-full border border-gray-300 px-3 py-2 rounded-md">
+        </div>
+        <div class="sm:col-span-2">
+            <label class="block text-sm mb-1">Total Cost</label>
+            <input type="text" id="total_cost_preview" readonly class="w-full bg-gray-50 border border-gray-200 px-3 py-2 rounded-md font-semibold">
+        </div>
+    </div>
+    <div class="mt-6 flex items-center gap-3">
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Update Job</button>
+        <a href="/jobs" class="px-4 py-2 bg-white border border-gray-300 rounded-md text-gray-800 hover:bg-gray-50">Cancel</a>
+    </div>
+</form>
+
+<script>
+function toNumber(value) {
+    const n = parseFloat(value);
+    return isNaN(n) ? 0 : n;
+}
+function updateTotal() {
+    const hours = toNumber(document.querySelector('[name="labor_hours"]').value);
+    const rate = toNumber(document.querySelector('[name="hourly_rate"]').value);
+    const materials = toNumber(document.querySelector('[name="materials_cost"]').value);
+    const other = toNumber(document.querySelector('[name="other_expenses"]').value);
+    const total = hours * rate + materials + other;
+    document.getElementById('total_cost_preview').value = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(total);
+}
+updateTotal();
+</script>
+{% endblock %}

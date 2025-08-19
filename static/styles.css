@@ -1,0 +1,43 @@
+:root{
+	--primary:#2563eb; /* blue-600 */
+	--primary-hover:#1d4ed8; /* blue-700 */
+	--success:#16a34a; /* green-600 */
+	--danger:#dc2626; /* red-600 */
+	--ring:rgba(37,99,235,.35);
+}
+
+/* Subtle polish on links and focus states */
+a{ text-underline-offset:2px; }
+
+button, .btn, a.btn{
+	transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .02s;
+}
+button:active, .btn:active, a.btn:active{ transform: translateY(1px); }
+
+input, select, textarea{
+	transition:border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus{
+	border-color:var(--primary) !important;
+	box-shadow:0 0 0 3px var(--ring);
+}
+
+/* Tables */
+table{ border-collapse:separate; border-spacing:0; }
+thead th{ position:sticky; top:0; background:#f9fafb; z-index:1; }
+tbody tr:nth-child(even){ background:#fafafa; }
+td, th{ vertical-align:middle; }
+
+/* Smooth scrollbars (Chromium/WebKit) */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:#cbd5e1; border-radius:999px; border:2px solid #f8fafc; }
+::-webkit-scrollbar-thumb:hover{ background:#94a3b8; }
+
+/* Print tweaks */
+@media print{
+	.no-print{ display:none !important; }
+	nav, footer{ display:none !important; }
+	body{ background:#fff; }
+}
+
+

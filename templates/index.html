@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid gap-6 md:grid-cols-2 items-center">
+    <div>
+        <h1 class="text-3xl md:text-4xl font-semibold leading-tight mb-3">Track your project costs with ease</h1>
+        <p class="text-gray-600 mb-6">Create jobs, enter time and materials, and see totals instantly. Clean, fast, and mobile-friendly.</p>
+        <div class="flex flex-wrap gap-3">
+            <a href="/add" class="px-4 py-2.5 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700">Add New Job</a>
+            <a href="/jobs" class="px-4 py-2.5 bg-white border border-gray-300 text-gray-800 rounded-md hover:bg-gray-50">View Jobs</a>
+        </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm">
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded border bg-gray-50">
+                <p class="text-gray-500">Simple</p>
+                <p class="text-lg font-semibold">Add and edit in seconds</p>
+            </div>
+            <div class="p-4 rounded border bg-gray-50">
+                <p class="text-gray-500">Responsive</p>
+                <p class="text-lg font-semibold">Works on any device</p>
+            </div>
+            <div class="p-4 rounded border bg-gray-50">
+                <p class="text-gray-500">Export</p>
+                <p class="text-lg font-semibold">Download CSV anytime</p>
+            </div>
+            <div class="p-4 rounded border bg-gray-50">
+                <p class="text-gray-500">Insights</p>
+                <p class="text-lg font-semibold">Totals at a glance</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
